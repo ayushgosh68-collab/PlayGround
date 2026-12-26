@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#182a27">
+  <meta name="description" content="Follow the old trail, find the lost waystones, and bring the heart of the wilds back to life.">
+  <title>Wildwood — The Lost Waystones</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="game" aria-label="Wildwood open world adventure">
+    <canvas id="world" aria-label="3D forest world"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand glass">
+        <div class="brand-mark"><span>W</span></div>
+        <div><div class="brand-name">WILDWOOD</div><div class="brand-sub">THE LOST WAYSTONES</div></div>
+      </div>
+      <div class="compass glass"><span class="compass-label">N</span><div class="compass-track"><i></i><span></span><b></b></div><span class="compass-degree" id="heading">000°</span></div>
+      <button class="map-card glass" id="mapToggle" aria-label="Toggle map">
+        <span class="map-title">YOUR TRAIL <b>⌕</b></span>
+        <canvas id="minimap" width="176" height="176"></canvas>
+        <span class="map-legend"><i></i> YOU <i class="legend-gold"></i> WAYSTONE</span>
+      </button>
+    </header>
+
+    <section class="quest-panel glass" aria-live="polite">
+      <div class="eyebrow"><span class="quest-dot"></span> YOUR JOURNEY <span class="chapter">CHAPTER 01</span></div>
+      <h1 id="questTitle">The quiet between pines</h1>
+      <p id="questText">Find the three lost waystones scattered through the valley.</p>
+      <div class="quest-progress"><div class="progress-track"><i id="progressBar"></i></div><span id="progressText">0 / 3</span></div>
+      <div class="objective-list" id="objectiveList"><span class="objective active"><i></i> Seek the first glimmer</span></div>
+    </section>
+
+    <div class="world-label" id="worldLabel"><span class="label-line"></span><span id="locationName">Mosslight Valley</span><span class="label-line"></span></div>
+
+    <footer class="bottombar">
+      <div class="status-card glass"><div class="avatar-mark">✦</div><div class="status-copy"><span class="status-kicker">TRAILKEEPER</span><strong>Rowan <small>·</small> <span id="rank">Wanderer</span></strong><div class="stamina"><i id="staminaBar"></i></div></div></div>
+      <div class="controls-hint glass"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span class="hint-copy">to wander <b>·</b> drag to look</span><span class="hint-divider"></span><span class="keycap key-wide">E</span><span class="hint-copy">interact</span></div>
+      <div class="inventory glass"><span class="inventory-icon">◈</span><span class="inventory-label">WAYSTONES</span><strong id="inventoryCount">0 <small>/ 3</small></strong></div>
+    </footer>
+
+    <div class="interaction" id="interaction" aria-live="polite"><span class="interact-key">E</span><span><b id="interactTitle">A quiet glimmer</b><small id="interactSub">Press to gather</small></span></div>
+    <div class="toast" id="toast" role="status"><span class="toast-icon">✦</span><span id="toastText">The valley is waiting.</span></div>
+    <div class="mobile-controls" id="mobileControls">
+      <div class="joystick" id="joystick"><div class="joy-ring"></div><div class="joy-knob" id="joyKnob"></div></div>
+      <button class="action-button" id="actionButton" aria-label="Interact"><span>✦</span><small>ACT</small></button>
+    </div>
+    <div class="start-tip" id="startTip"><span>✦</span> Your story begins here <button id="dismissTip" aria-label="Dismiss">×</button></div>
+    <div class="loading" id="loading"><div class="loading-mark">W</div><span>WAKING THE WILDS</span><i></i></div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
